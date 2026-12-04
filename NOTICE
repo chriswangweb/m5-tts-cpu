@@ -1,0 +1,19 @@
+m5-tts-cpu
+Copyright 2026 m5-tts-cpu contributors
+
+This product includes software and model formats derived from or designed for:
+
+M5-TTS
+https://github.com/ASLP-lab/M5-TTS
+
+M5-TTS-50M-ONNX
+https://huggingface.co/ASLP-lab/M5-TTS-50M-ONNX
+
+Qwen3-TTS 12 Hz codec
+https://github.com/QwenLM/Qwen3-TTS
+
+The distribution does not include model weights. Model files are downloaded
+separately and retain the licenses declared by their publishers.
+
+See THIRD_PARTY_NOTICES.md for details.
+

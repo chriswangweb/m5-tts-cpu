@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m5-tts-cpu"
+version = "0.1.0"
+description = "CPU-only M5-TTS voice cloning with an edge-tts style API"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10,<3.14"
+keywords = ["m5-tts", "text-to-speech", "voice-cloning", "onnx", "cpu", "edge-tts"]
+dependencies = [
+    "numpy>=1.26.4,<3",
+    "onnxruntime==1.23.2",
+    "soundfile==0.14.0",
+    "soxr>=1.0.0,<2",
+    "huggingface-hub==0.36.0",
+    "tokenizers==0.22.1",
+    "lameenc==1.9.0",
+    "gradio==6.15.1",
+    "socksio>=1.0,<2",
+    "typing-extensions>=4.1,<5",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.optional-dependencies]
+tn = [
+    "WeTextProcessing==1.3.0",
+    "pynini==2.1.7",
+]
+dev = [
+    "build>=1.2",
+    "pytest>=8",
+    "ruff>=0.17",
+]
+
+[project.scripts]
+m5-tts = "m5_tts.cli:main"
+m5-tts-ui = "m5_tts.ui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
