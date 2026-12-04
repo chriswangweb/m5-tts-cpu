@@ -49,6 +49,11 @@ dev = [
 m5-tts = "m5_tts.cli:main"
 m5-tts-ui = "m5_tts.ui:main"
 
+[project.urls]
+Homepage = "https://github.com/chriswangweb/m5-tts-cpu"
+Source = "https://github.com/chriswangweb/m5-tts-cpu"
+Issues = "https://github.com/chriswangweb/m5-tts-cpu/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

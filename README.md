@@ -27,7 +27,7 @@
 从源码安装：
 
 ```bash
-git clone <your-repository-url>
+git clone git@github.com:chriswangweb/m5-tts-cpu.git
 cd m5tts-cpu
 python3.12 -m venv .venv
 source .venv/bin/activate
