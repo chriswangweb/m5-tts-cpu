@@ -133,6 +133,60 @@ asyncio.run(main())
 
 `stream()` 和 `stream_sync()` 输出可连续写入 MP3 文件的字节块。M5-TTS 不提供可靠的词边界时间戳，字幕参数会明确报错。
 
+## 可选：完整文本规范化
+
+基础安装不包含 WeTextProcessing 和 pynini，目标文本会直接送入模型。文本中包含日期、金额、百分比、单位或长数字时，可以安装完整文本规范化，让模型获得更自然的口语读法。
+
+例如：
+
+```text
+今天是2026年12月7日
+→ 今天是二零二六年十二月七日
+
+价格上涨12.5%
+→ 价格上涨百分之十二点五
+
+金额3000元
+→ 金额三千元
+```
+
+安装完整规范化依赖：
+
+```bash
+source .venv/bin/activate
+python -m pip install ".[tn]"
+```
+
+macOS Intel 的 Python 3.12 没有 `pynini` 预编译 wheel，需要先安装带 GRM 扩展的 OpenFST：
+
+```bash
+brew install openfst
+python -m pip install "pynini==2.1.7" "WeTextProcessing==1.3.0"
+python -m pip install ".[tn]"
+```
+
+首次编译 `pynini` 可能需要几分钟。也可以使用 conda-forge 提供的 macOS 预编译版本：
+
+```bash
+conda create -n m5tts python=3.12 -y
+conda activate m5tts
+conda install -c conda-forge pynini=2.1.7 -y
+python -m pip install "WeTextProcessing==1.3.0"
+python -m pip install .
+```
+
+安装后可以用以下模式控制：
+
+```text
+--normalize auto   自动检测，已安装时启用
+--normalize on     强制启用，缺少依赖时明确报错
+--normalize off    始终使用原文本
+```
+
+网页界面中的“完整文本规范化”复选框会在依赖可用时启用。首次使用会构建并缓存中文规范化 FST，通常需要数秒。可通过 `M5_TN_CACHE` 指定缓存目录。
+
+文本规范化只处理目标文本。参考音频的转写应保持原录音的准确内容。
+
 ## 网页界面
 
 ```bash
